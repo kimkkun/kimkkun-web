@@ -30,6 +30,7 @@ const ACT2: Record<string, { topics: Topic[]; short: string }> = {
   'ai-food-photo': { topics: ['ai', 'mkt'], short: '메뉴 사진' },
   'online-owners': { topics: ['money', 'ai'], short: '온라인 판매' },
   'small-menu': { topics: ['money', 'ai'], short: '소짜 메뉴' },
+  'hall-quest': { topics: ['people', 'ai'], short: '매뉴얼 게임' },
 }
 
 export type V7Art = { slug: string; no: string; n: number; t: string; topics: Topic[]; kind: Kind; act: 1 | 2; prompts: number }
