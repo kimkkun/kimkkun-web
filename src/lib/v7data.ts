@@ -12,7 +12,7 @@ export const TOPIC_NAME: Record<Topic, string> = { people: '직원·알바', mon
 export type Kind = 'think' | 'prompt' | 'info'
 export const KIND_NAME: Record<Kind, string> = { think: '생각', prompt: '프롬프트', info: '정보·자료' }
 const KIND1_INFO = [3, 7, 13, 15]
-const KIND2: Record<string, Kind> = { 'online-owners': 'info', 'ai-food-photo': 'info' }
+const KIND2: Record<string, Kind> = { 'online-owners': 'info', 'ai-food-photo': 'info', 'one-a-day-30': 'info' }
 export const kindOf = (slug: string, number: number, act2: boolean): Kind =>
   act2 ? KIND2[slug] ?? 'prompt' : KIND1_INFO.includes(number) ? 'info' : 'think'
 
@@ -31,6 +31,7 @@ const ACT2: Record<string, { topics: Topic[]; short: string }> = {
   'online-owners': { topics: ['money', 'ai'], short: '온라인 판매' },
   'small-menu': { topics: ['money', 'ai'], short: '소짜 메뉴' },
   'hall-quest': { topics: ['people', 'ai'], short: '매뉴얼 게임' },
+  'one-a-day-30': { topics: ['money', 'mkt'], short: '하루 하나 30일' },
 }
 
 export type V7Art = { slug: string; no: string; n: number; t: string; topics: Topic[]; kind: Kind; act: 1 | 2; prompts: number }

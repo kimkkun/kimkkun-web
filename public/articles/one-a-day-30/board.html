@@ -1,0 +1,290 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>매출 떨어질 때, 하루 하나 30일 — 김꾼</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#15255A;--ink:#111;--sub:#5b5f6b;--line:#e6e7eb;--bg:#fff;--soft:#f4f5f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 80px}
+.kick{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.02em}
+h1{font-size:28px;line-height:1.3;font-weight:800;margin:8px 0 10px;letter-spacing:-.02em}
+h1 mark{background:var(--navy);color:#fff;padding:0 6px;border-radius:4px}
+.lead{font-size:15px;line-height:1.6;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);margin:22px -18px 0;padding:12px 18px;border-bottom:1px solid var(--line)}
+.bar .row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--sub)}
+.bar b{font-size:22px;color:var(--navy);font-weight:800}
+.track{height:8px;background:var(--soft);border-radius:8px;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--navy);border-radius:8px;transition:width .3s}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:8px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--soft);border:1px solid var(--line)}
+.dots i.on{background:var(--navy);border-color:var(--navy)}
+.money{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.money h4{font-size:14px;margin-bottom:8px}
+.money label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:6px}
+.money input{flex:1;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.wk{margin-top:34px}
+.wk h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.wk h2 span{font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:3px 8px;border-radius:20px}
+.wl{font-size:14px;color:var(--sub);margin:6px 0 4px}
+.it{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ck{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:#fff;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ck .n{font-size:16px;font-weight:800;color:var(--ink)}
+.ck svg{position:absolute;inset:8px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s,opacity .1s}
+.it.done .ck{background:var(--navy);border-color:var(--navy)}
+.it.done .ck .n{opacity:0}
+.it.done .ck svg{opacity:1;stroke-dashoffset:0}
+.it.done h3{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(21,37,90,.5)}
+.tx{flex:1;min-width:0}
+.mt{display:flex;justify-content:space-between;font-size:12px}
+.cat{color:var(--navy);font-weight:700}
+.when{color:var(--sub)}
+h3{font-size:17px;line-height:1.4;font-weight:700;margin:3px 0 6px}
+.why,.how{font-size:14px;line-height:1.55;color:#333;margin-top:3px}
+.why em,.how em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub);margin-right:6px}
+.memo{width:100%;margin-top:8px;font:inherit;font-size:13px;padding:7px 10px;border:1px dashed var(--line);border-radius:8px;color:var(--ink);background:#fff}
+.memo:focus{outline:none;border:1px solid var(--navy)}
+.foot{margin-top:36px;font-size:13px;line-height:1.6;color:var(--sub)}
+.foot button{margin-top:10px;font:inherit;font-size:13px;color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.end{display:none;margin-top:26px;background:var(--navy);color:#fff;border-radius:14px;padding:18px;font-size:15px;line-height:1.6}
+.end.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="kick">김꾼 · 30일 체크판</div>
+<h1>매출 떨어질 때,<br><mark>하루 하나</mark> 30일</h1>
+<p class="lead">하루 30분 안에, 사장 혼자 끝나는 일 하나. 했으면 번호를 누르세요. 체크는 이 휴대폰에만 남습니다(가입 없음). 하루 빠져도 괜찮아요, 다음 날 이어서 하면 됩니다.</p>
+<div class="bar"><div class="row"><span>했다</span><span><b id="cnt">0</b> / 30</span></div><div class="track"><i id="fill"></i></div><div class="dots" id="dots"></div></div>
+<div class="money"><h4>같은 요일 매출 (1일·27일에 적기)</h4>
+<label>1일 <input id="m1" inputmode="numeric" placeholder="지난 4주: 예) 82 / 79 / 75 / 70만"></label>
+<label>27일 <input id="m27" inputmode="numeric" placeholder="이번 주 같은 요일"></label></div>
+<section class="wk"><h2><span>1주</span>보기</h2><p class="wl">손님 눈으로 우리 가게를 봅니다. 고치지 말고 적기만.</p><article class="it" data-d="1">
+  <button class="ck" aria-pressed="false" aria-label="1일 했다"><span class="n">1</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">숫자</b><span class="when"></span></div>
+    <h3>같은 요일 4주 매출을 한 줄로 적기</h3>
+    <p class="why"><em>왜</em>‘떨어졌다’는 느낌을 숫자로 바꿔야 30일 뒤에 비교할 수 있습니다.</p>
+    <p class="how"><em>하는 법</em>포스·배달앱에서 지난 4주 같은 요일 매출 네 개를 찾아 ‘같은 요일 매출’ 칸에 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="1일 메모">
+  </div></article><article class="it" data-d="2">
+  <button class="ck" aria-pressed="false" aria-label="2일 했다"><span class="n">2</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">홀</b><span class="when"></span></div>
+    <h3>길 건너에서 우리 가게 사진 한 장</h3>
+    <p class="why"><em>왜</em>손님이 처음 보는 건 간판과 입구입니다. 안에 있으면 안 보입니다.</p>
+    <p class="how"><em>하는 법</em>건너편에서 찍고, 간판 불·입구에 쌓인 짐·메뉴가 보이는지 세 가지만 표시합니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="2일 메모">
+  </div></article><article class="it" data-d="3">
+  <button class="ck" aria-pressed="false" aria-label="3일 했다"><span class="n">3</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">홀</b><span class="when"></span></div>
+    <h3>손님 자리 세 곳에 앉아 보기</h3>
+    <p class="why"><em>왜</em>사장은 서서 일해서 앉은 눈높이의 먼지·흔들림을 못 봅니다.</p>
+    <p class="how"><em>하는 법</em>가장 안쪽·창가·입구 자리에 1분씩 앉아 눈에 걸리는 것을 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="3일 메모">
+  </div></article><article class="it" data-d="4">
+  <button class="ck" aria-pressed="false" aria-label="4일 했다"><span class="n">4</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">홀</b><span class="when"></span></div>
+    <h3>화장실을 손님처럼 한 번 쓰기</h3>
+    <p class="why"><em>왜</em>화장실은 손님이 가게 청결을 판단하는 곳인데, 사장이 가장 늦게 봅니다.</p>
+    <p class="how"><em>하는 법</em>휴지·비누·냄새·잠금 네 가지를 보고 모자란 것을 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="4일 메모">
+  </div></article><article class="it" data-d="5">
+  <button class="ck" aria-pressed="false" aria-label="5일 했다"><span class="n">5</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">메뉴</b><span class="when"></span></div>
+    <h3>메뉴판을 처음 온 손님처럼 소리 내어 읽기</h3>
+    <p class="why"><em>왜</em>우리한테 익숙한 이름이 손님한테는 뜻 모를 말일 수 있습니다.</p>
+    <p class="how"><em>하는 법</em>설명 없이는 무엇인지 모를 메뉴 이름에 동그라미를 칩니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="5일 메모">
+  </div></article><article class="it" data-d="6">
+  <button class="ck" aria-pressed="false" aria-label="6일 했다"><span class="n">6</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">주방</b><span class="when"></span></div>
+    <h3>냉장고 한 칸 비우고 날짜 보기</h3>
+    <p class="why"><em>왜</em>맛이 흔들리는 건 레시피보다 재료 관리에서 먼저 옵니다.</p>
+    <p class="how"><em>하는 법</em>한 칸만 다 꺼내 날짜가 없거나 지난 것을 적고, 다시 넣을 때 오래된 걸 앞으로.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="6일 메모">
+  </div></article><article class="it" data-d="7">
+  <button class="ck" aria-pressed="false" aria-label="7일 했다"><span class="n">7</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">마케팅</b><span class="when"></span></div>
+    <h3>네이버 플레이스를 손님처럼 읽고 틀린 곳 고치기</h3>
+    <p class="why"><em>왜</em>손님은 오기 전에 플레이스를 봅니다. 시간·휴무·가격이 다르면 그날로 실망합니다.</p>
+    <p class="how"><em>하는 법</em>영업시간·휴무일·전화·메뉴 가격을 실제와 하나씩 대조하고 다른 곳만 고칩니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="7일 메모">
+  </div></article></section><section class="wk"><h2><span>2주</span>듣고 재기</h2><p class="wl">느낌 말고 손님 말과 숫자를 모읍니다.</p><article class="it" data-d="8">
+  <button class="ck" aria-pressed="false" aria-label="8일 했다"><span class="n">8</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">손님</b><span class="when"></span></div>
+    <h3>최근 리뷰 20개에서 칭찬 하나, 아쉬움 하나</h3>
+    <p class="why"><em>왜</em>손님이 이미 답을 써 두었습니다. 가장 많이 나온 말이 우리 가게의 진짜 모습입니다.</p>
+    <p class="how"><em>하는 법</em>20개를 읽고 가장 자주 나온 좋은 말 하나, 아쉬운 말 하나를 그대로 옮겨 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="8일 메모">
+  </div></article><article class="it" data-d="9">
+  <button class="ck" aria-pressed="false" aria-label="9일 했다"><span class="n">9</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">손님</b><span class="when"></span></div>
+    <h3>나가는 손님 세 팀에게 한마디 묻기</h3>
+    <p class="why"><em>왜</em>리뷰를 안 쓰는 손님이 대부분입니다. 물어야 들립니다.</p>
+    <p class="how"><em>하는 법</em>“오늘 드신 것 중에 하나만 고친다면 뭘까요?” 묻고 답을 그대로 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="9일 메모">
+  </div></article><article class="it" data-d="10">
+  <button class="ck" aria-pressed="false" aria-label="10일 했다"><span class="n">10</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">직원</b><span class="when"></span></div>
+    <h3>손님이 자주 묻는 질문 하나 모으기</h3>
+    <p class="why"><em>왜</em>같은 질문이 반복되면 메뉴판이나 안내가 비어 있다는 뜻입니다.</p>
+    <p class="how"><em>하는 법</em>직원에게 “요즘 손님이 제일 많이 묻는 게 뭐예요?” 하나만. 혼자면 내가 받은 질문을 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="10일 메모">
+  </div></article><article class="it" data-d="11">
+  <button class="ck" aria-pressed="false" aria-label="11일 했다"><span class="n">11</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">메뉴</b><span class="when"></span></div>
+    <h3>지난달 메뉴별 판매 수량 위 5개·아래 5개</h3>
+    <p class="why"><em>왜</em>무엇이 팔리고 무엇이 자리만 차지하는지 알아야 4주에 정할 수 있습니다.</p>
+    <p class="how"><em>하는 법</em>포스에서 메뉴별 판매 수량을 뽑아 위 5개, 아래 5개만 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="11일 메모">
+  </div></article><article class="it" data-d="12">
+  <button class="ck" aria-pressed="false" aria-label="12일 했다"><span class="n">12</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">손님</b><span class="when"></span></div>
+    <h3>주문부터 음식 나갈 때까지 세 팀 재기</h3>
+    <p class="why"><em>왜</em>손님이 느끼는 ‘느리다’는 몇 분인지 재야 고칠 수 있습니다.</p>
+    <p class="how"><em>하는 법</em>주문받은 시각과 음식이 나간 시각을 세 팀만 적고, 가장 오래 걸린 팀의 이유를 한 줄.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="12일 메모">
+  </div></article><article class="it" data-d="13">
+  <button class="ck" aria-pressed="false" aria-label="13일 했다"><span class="n">13</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">주방</b><span class="when"></span></div>
+    <h3>마감 때 버린 재료 하루 적기</h3>
+    <p class="why"><em>왜</em>버리는 재료는 매출이 아니라 남는 돈을 깎습니다.</p>
+    <p class="how"><em>하는 법</em>마감 때 버리는 것을 종류와 대충 양으로 적습니다. 하루치면 됩니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="13일 메모">
+  </div></article><article class="it" data-d="14">
+  <button class="ck" aria-pressed="false" aria-label="14일 했다"><span class="n">14</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">숫자</b><span class="when"></span></div>
+    <h3>매달 나가는 돈 한 줄씩 적고 안 쓰는 것 찾기</h3>
+    <p class="why"><em>왜</em>매출이 줄 때 가장 빨리 지킬 수 있는 건 새는 돈입니다.</p>
+    <p class="how"><em>하는 법</em>월세·관리비·렌탈·구독·광고를 통장에서 찾아 적고, 안 쓰는 것 하나에 표시합니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="14일 메모">
+  </div></article></section><section class="wk"><h2><span>3주</span>작게 고치기</h2><p class="wl">1·2주에 적은 것 중 30분이면 고칠 것만 고칩니다.</p><article class="it" data-d="15">
+  <button class="ck" aria-pressed="false" aria-label="15일 했다"><span class="n">15</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">마케팅</b><span class="when"></span></div>
+    <h3>대표 메뉴 사진 새로 찍어 대표 사진 바꾸기</h3>
+    <p class="why"><em>왜</em>오래된 사진은 지금 나가는 음식과 달라 보입니다.</p>
+    <p class="how"><em>하는 법</em>한가한 시간 창가 자연광에서 대표 메뉴 한 장을 찍어 플레이스 대표 사진으로 바꿉니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="15일 메모">
+  </div></article><article class="it" data-d="16">
+  <button class="ck" aria-pressed="false" aria-label="16일 했다"><span class="n">16</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">손님</b><span class="when"></span></div>
+    <h3>아쉬운 리뷰 하나에 고친 것을 담아 답글</h3>
+    <p class="why"><em>왜</em>사과보다 ‘이렇게 바꿨다’가 다음 손님에게 믿음을 줍니다.</p>
+    <p class="how"><em>하는 법</em>8일에 적은 아쉬운 말 중 하나를 골라, 실제로 바꾼 것 한 가지를 넣어 답글을 씁니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="16일 메모">
+  </div></article><article class="it" data-d="17">
+  <button class="ck" aria-pressed="false" aria-label="17일 했다"><span class="n">17</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">주방</b><span class="when"></span></div>
+    <h3>대표 메뉴 기준 사진 한 장 붙이기</h3>
+    <p class="why"><em>왜</em>누가 만들어도 같은 양·같은 모양이어야 맛이 흔들리지 않습니다.</p>
+    <p class="how"><em>하는 법</em>가장 잘 나온 한 그릇을 찍어 인쇄하고 주방 잘 보이는 곳에 붙입니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="17일 메모">
+  </div></article><article class="it" data-d="18">
+  <button class="ck" aria-pressed="false" aria-label="18일 했다"><span class="n">18</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">주방</b><span class="when"></span></div>
+    <h3>오픈 준비 순서 다섯 줄과 ‘왜’ 한 줄 적기</h3>
+    <p class="why"><em>왜</em>순서만 적으면 외우고, 이유까지 적으면 바쁜 날에도 지킵니다.</p>
+    <p class="how"><em>하는 법</em>문 열기 전 하는 일을 순서대로 다섯 줄, 가장 중요한 줄 옆에 이유 한 줄을 씁니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="18일 메모">
+  </div></article><article class="it" data-d="19">
+  <button class="ck" aria-pressed="false" aria-label="19일 했다"><span class="n">19</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">마케팅</b><span class="when"></span></div>
+    <h3>플레이스 소개 첫 줄을 손님 칭찬 말로 바꾸기</h3>
+    <p class="why"><em>왜</em>우리가 하는 자랑보다 손님이 쓴 말이 더 잘 믿깁니다.</p>
+    <p class="how"><em>하는 법</em>8일에 적은 칭찬 말을 소개글 첫 줄에 넣습니다. 없는 말은 지어 넣지 않습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="19일 메모">
+  </div></article><article class="it" data-d="20">
+  <button class="ck" aria-pressed="false" aria-label="20일 했다"><span class="n">20</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">직원</b><span class="when"></span></div>
+    <h3>직원이 가장 불편한 것 하나 듣고 하나 고치기</h3>
+    <p class="why"><em>왜</em>일하는 사람이 불편한 곳에서 손님 응대가 늦어집니다.</p>
+    <p class="how"><em>하는 법</em>“일하면서 제일 불편한 거 하나만요” 묻고, 30분 안에 고칠 수 있는 것이면 오늘 고칩니다. 혼자면 내 동선에서 하나.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="20일 메모">
+  </div></article><article class="it" data-d="21">
+  <button class="ck" aria-pressed="false" aria-label="21일 했다"><span class="n">21</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">숫자</b><span class="when"></span></div>
+    <h3>가장 많이 팔리는 메뉴 하나 재료비 계산하기</h3>
+    <p class="why"><em>왜</em>많이 팔려도 남는 게 적으면 바쁘기만 합니다.</p>
+    <p class="how"><em>하는 법</em>11일 1위 메뉴 한 그릇 재료비를 더해 판매가로 나눕니다. 그 비율을 적어 둡니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="21일 메모">
+  </div></article></section><section class="wk"><h2><span>4주</span>정하고 시험하기</h2><p class="wl">하나를 빼고, 하나를 더하고, 한 달을 다시 봅니다.</p><article class="it" data-d="22">
+  <button class="ck" aria-pressed="false" aria-label="22일 했다"><span class="n">22</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">메뉴</b><span class="when"></span></div>
+    <h3>같이 시키면 좋은 짝 하나 정해 권하기</h3>
+    <p class="why"><em>왜</em>새 손님을 찾는 것보다 오신 손님이 하나 더 고르게 돕는 게 쉽습니다.</p>
+    <p class="how"><em>하는 법</em>1위 메뉴와 어울리는 짝 하나를 정해, 주문받을 때 한 문장으로 권합니다. 오늘 몇 팀이 골랐는지 셉니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="22일 메모">
+  </div></article><article class="it" data-d="23">
+  <button class="ck" aria-pressed="false" aria-label="23일 했다"><span class="n">23</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">마케팅</b><span class="when"></span></div>
+    <h3>가장 한가한 시간 하나에 올 이유 만들기</h3>
+    <p class="why"><em>왜</em>매출은 바쁜 시간보다 비어 있는 시간에서 늘릴 자리가 큽니다.</p>
+    <p class="how"><em>하는 법</em>11일·1일 숫자로 가장 빈 시간 하나를 고르고, 그 시간에만 있는 작은 혜택 하나를 정해 걸어 둡니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="23일 메모">
+  </div></article><article class="it" data-d="24">
+  <button class="ck" aria-pressed="false" aria-label="24일 했다"><span class="n">24</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">메뉴</b><span class="when"></span></div>
+    <h3>안 팔리는 메뉴 하나 쉬게 하기</h3>
+    <p class="why"><em>왜</em>메뉴가 줄면 손님은 고르기 쉽고, 주방은 재료와 손이 줍니다.</p>
+    <p class="how"><em>하는 법</em>11일 아래 5개 중 재료가 따로 드는 것 하나를 골라 메뉴판에서 가리고 날짜를 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="24일 메모">
+  </div></article><article class="it" data-d="25">
+  <button class="ck" aria-pressed="false" aria-label="25일 했다"><span class="n">25</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">직원</b><span class="when"></span></div>
+    <h3>말로만 알려 주던 일 하나를 글로 적기</h3>
+    <p class="why"><em>왜</em>사장 머릿속에만 있는 일은 사장이 빠지면 같이 빠집니다.</p>
+    <p class="how"><em>하는 법</em>새 사람에게 매번 말로 하던 일 하나를 순서 세 줄과 이유 한 줄로 적어 붙입니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="25일 메모">
+  </div></article><article class="it" data-d="26">
+  <button class="ck" aria-pressed="false" aria-label="26일 했다"><span class="n">26</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">손님</b><span class="when"></span></div>
+    <h3>오늘 다시 온 손님 세기</h3>
+    <p class="why"><em>왜</em>매출은 새 손님과 다시 온 손님으로 나뉩니다. 어느 쪽이 빠졌는지 봐야 합니다.</p>
+    <p class="how"><em>하는 법</em>오늘 아는 얼굴·단골 손님을 바를 정(正)으로 셉니다. 전체 팀 수도 같이.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="26일 메모">
+  </div></article><article class="it" data-d="27">
+  <button class="ck" aria-pressed="false" aria-label="27일 했다"><span class="n">27</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">숫자</b><span class="when"></span></div>
+    <h3>같은 요일 매출을 1일 줄 옆에 다시 적기</h3>
+    <p class="why"><em>왜</em>한 달 동안 한 일이 숫자에 닿았는지, 아직인지 봅니다.</p>
+    <p class="how"><em>하는 법</em>1일과 같은 방법으로 이번 주 같은 요일 매출을 적습니다. 오르지 않았어도 그대로 적습니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="27일 메모">
+  </div></article></section><section class="wk"><h2><span>마지막 사흘</span>다음 30일</h2><p class="wl">계속할 것을 고르고 다음 목록을 직접 씁니다.</p><article class="it" data-d="28">
+  <button class="ck" aria-pressed="false" aria-label="28일 했다"><span class="n">28</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">정리</b><span class="when"></span></div>
+    <h3>체크한 것 중 계속할 것 세 개 고르기</h3>
+    <p class="why"><em>왜</em>다 계속하면 다시 무거워집니다. 손님 반응이 있던 것만 남깁니다.</p>
+    <p class="how"><em>하는 법</em>체크한 칸을 훑고 손님이 알아챘거나 숫자가 움직인 것 세 개에 별표를 칩니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="28일 메모">
+  </div></article><article class="it" data-d="29">
+  <button class="ck" aria-pressed="false" aria-label="29일 했다"><span class="n">29</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">정리</b><span class="when"></span></div>
+    <h3>빈칸 하나 골라 오늘 하기</h3>
+    <p class="why"><em>왜</em>빠진 날이 있어도 괜찮습니다. 한 번 빠진다고 습관이 무너지지 않습니다.</p>
+    <p class="how"><em>하는 법</em>체크 못 한 날 중 가장 쉬운 것 하나를 오늘 합니다. 다 했으면 가장 좋았던 날을 한 번 더.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="29일 메모">
+  </div></article><article class="it" data-d="30">
+  <button class="ck" aria-pressed="false" aria-label="30일 했다"><span class="n">30</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="tx"><div class="mt"><b class="cat">정리</b><span class="when"></span></div>
+    <h3>다음 30일 첫 다섯 개를 내 손으로 쓰기</h3>
+    <p class="why"><em>왜</em>이 목록은 남의 것입니다. 다음 목록은 우리 가게에서 나와야 합니다.</p>
+    <p class="how"><em>하는 법</em>한 달 동안 적은 메모에서 ‘다음에 고칠 것’ 다섯 개를 골라 30분짜리로 쪼개 씁니다.</p>
+    <input class="memo" placeholder="한 줄 메모 (선택)" maxlength="80" aria-label="30일 메모">
+  </div></article></section>
+<div class="end" id="end">30일 끝. 28일에 고른 세 가지는 계속하고, 30일에 쓴 다섯 개로 다음 30일을 시작하세요.</div>
+<div class="foot">만든 사람: 김꾼(스키당 사장). 숫자는 바깥으로 보내지지 않습니다.<br><button id="reset">처음부터 다시</button></div>
+</div>
+<script>
+(function(){
+var K='kimkkun-one-a-day-30-v1',S;
+try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+S.done=S.done||{};S.memo=S.memo||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var dots=document.getElementById('dots');for(var i=1;i<=30;i++){var d=document.createElement('i');dots.appendChild(d)}
+function md(t){var x=new Date(t);return (x.getMonth()+1)+'/'+x.getDate()+' 했음'}
+function paint(){var n=0;document.querySelectorAll('.it').forEach(function(el){var d=el.dataset.d,on=!!S.done[d];if(on)n++;el.classList.toggle('done',on);el.querySelector('.ck').setAttribute('aria-pressed',on);el.querySelector('.when').textContent=on?md(S.done[d]):'';dots.children[d-1].classList.toggle('on',on)});
+document.getElementById('cnt').textContent=n;document.getElementById('fill').style.width=(n/30*100)+'%';document.getElementById('end').classList.toggle('on',n===30)}
+document.querySelectorAll('.it').forEach(function(el){var d=el.dataset.d,m=el.querySelector('.memo');m.value=S.memo[d]||'';
+el.querySelector('.ck').addEventListener('click',function(){if(S.done[d])delete S.done[d];else S.done[d]=Date.now();save();paint()});
+m.addEventListener('input',function(){S.memo[d]=m.value;save()})});
+['m1','m27'].forEach(function(id){var f=document.getElementById(id);f.value=S[id]||'';f.addEventListener('input',function(){S[id]=f.value;save()})});
+document.getElementById('reset').addEventListener('click',function(){if(confirm('체크와 메모를 모두 지울까요?')){S={done:{},memo:{}};save();location.reload()}});
+paint();
+})();
+</script></body></html>
